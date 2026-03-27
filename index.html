@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenPod – Cosecha Tu Bienestar</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-light: #c8f0b0;
+    --green-mid: #5db847;
+    --green-dark: #1e5c2a;
+    --navy: #1a2b5f;
+    --orange: #e85c20;
+    --cream: #f7fdf2;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--green-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 48px;
+    background: rgba(247,253,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(93,184,71,0.2);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 1.3rem; color: var(--green-dark);
+  }
+  .nav-logo svg { width: 36px; height: 36px; }
+  nav ul { list-style: none; display: flex; gap: 32px; }
+  nav ul a { text-decoration: none; color: var(--green-dark); font-weight: 600; font-size: 0.9rem; letter-spacing: 0.03em; transition: color 0.2s; }
+  nav ul a:hover { color: var(--green-mid); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+    padding: 120px 80px 80px;
+    background: radial-gradient(ellipse at 70% 40%, #d8f5c4 0%, var(--cream) 65%);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -120px; right: -120px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(93,184,71,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 6s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.1); opacity: 1; }
+  }
+
+  .hero-text { position: relative; z-index: 2; }
+  .badge {
+    display: inline-block;
+    background: var(--green-mid); color: #fff;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; padding: 6px 16px; border-radius: 999px;
+    margin-bottom: 20px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.1; color: var(--green-dark);
+    margin-bottom: 12px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 em { color: var(--green-mid); font-style: italic; }
+  .hero-tagline {
+    font-size: 1.2rem; color: #4a7a3f; font-weight: 600;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero p {
+    font-size: 1rem; color: #5a6e54; line-height: 1.7;
+    max-width: 480px; margin-bottom: 40px;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .hero-cta {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .btn-primary {
+    background: var(--green-dark); color: #fff;
+    padding: 14px 32px; border-radius: 999px;
+    font-weight: 700; font-size: 1rem; text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(30,92,42,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(30,92,42,0.4); }
+  .btn-secondary {
+    border: 2px solid var(--green-dark); color: var(--green-dark);
+    padding: 12px 28px; border-radius: 999px;
+    font-weight: 700; font-size: 1rem; text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { background: var(--green-dark); color: #fff; }
+
+  .hero-visual {
+    display: flex; justify-content: center; align-items: center;
+    position: relative; z-index: 2;
+    animation: floatIn 0.8s 0.2s ease both;
+  }
+  @keyframes floatIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .pod-container {
+    position: relative;
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-16px); }
+  }
+  .pod-svg { width: 360px; height: 360px; }
+  .glow-ring {
+    position: absolute; inset: -30px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(93,184,71,0.2) 0%, transparent 70%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── STATS ── */
+  .stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; background: var(--green-dark);
+    border-top: 3px solid var(--green-mid);
+  }
+  .stat-box {
+    background: var(--white); padding: 40px 32px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; color: var(--green-mid); line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label { font-size: 0.9rem; color: #6a8a64; font-weight: 600; }
+
+  /* ── PROBLEM ── */
+  .section { padding: 100px 80px; }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; color: var(--green-dark);
+    margin-bottom: 12px;
+  }
+  .section-title span { color: var(--green-mid); font-style: italic; }
+  .section-sub { font-size: 1rem; color: #6a8a64; margin-bottom: 60px; max-width: 540px; }
+
+  .problem-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+  }
+  .problem-card {
+    background: #fff;
+    border: 2px solid var(--green-light);
+    border-radius: 24px; padding: 36px 28px;
+    position: relative; overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .problem-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(30,92,42,0.1); }
+  .problem-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: var(--green-mid);
+  }
+  .problem-icon { font-size: 2.5rem; margin-bottom: 16px; }
+  .problem-pct { font-family: 'Playfair Display', serif; font-size: 2.8rem; color: var(--orange); line-height: 1; margin-bottom: 8px; }
+  .problem-card p { font-size: 0.92rem; color: #5a6e54; line-height: 1.6; }
+  .problem-source { font-size: 0.75rem; color: #9ab090; margin-top: 10px; font-style: italic; }
+
+  /* ── PRODUCT ── */
+  .product-section {
+    background: var(--green-dark); color: #fff;
+    padding: 100px 80px;
+  }
+  .product-section .section-title { color: var(--green-light); }
+  .product-section .section-sub { color: rgba(200,240,176,0.7); }
+
+  .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+
+  .features-list { display: flex; flex-direction: column; gap: 20px; }
+  .feature-item {
+    display: flex; gap: 20px; align-items: flex-start;
+    padding: 20px 24px; border-radius: 16px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(200,240,176,0.15);
+    transition: background 0.2s;
+  }
+  .feature-item:hover { background: rgba(255,255,255,0.1); }
+  .feature-icon-wrap {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: var(--green-mid); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .feature-text h3 { font-size: 1rem; font-weight: 700; color: var(--green-light); margin-bottom: 4px; }
+  .feature-text p { font-size: 0.88rem; color: rgba(200,240,176,0.65); line-height: 1.5; }
+
+  .product-visual-wrap {
+    display: flex; flex-direction: column; gap: 20px; align-items: center;
+  }
+  .pod-variants {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; width: 100%;
+  }
+  .pod-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(200,240,176,0.2);
+    border-radius: 20px; padding: 20px; text-align: center;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .pod-card:hover { background: rgba(255,255,255,0.13); transform: translateY(-4px); }
+  .pod-emoji { font-size: 2rem; margin-bottom: 8px; }
+  .pod-name { font-weight: 700; font-size: 1rem; color: var(--green-light); }
+  .pod-species { font-size: 0.75rem; color: rgba(200,240,176,0.55); font-style: italic; }
+  .pod-dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    display: inline-block; margin-bottom: 6px;
+  }
+
+  /* ── MARKET ── */
+  .market-section { padding: 100px 80px; background: #fff; }
+  .market-circles {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 0; margin-top: 40px; position: relative;
+  }
+  .circle-tier {
+    border-radius: 50%; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; position: relative;
+  }
+  .c1 { width: 420px; height: 420px; background: var(--green-dark); color: #fff; z-index: 1; }
+  .c2 { width: 300px; height: 300px; background: var(--green-mid); color: #fff; z-index: 2; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+  .c3 { width: 180px; height: 180px; background: var(--green-light); color: var(--green-dark); z-index: 3; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+  .circle-num { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; }
+  .circle-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.85; max-width: 120px; line-height: 1.3; }
+
+  .market-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .market-info h3 { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--green-dark); margin-bottom: 20px; }
+  .market-info p { color: #6a8a64; line-height: 1.7; margin-bottom: 16px; font-size: 0.95rem; }
+
+  /* ── FINANCIAL ── */
+  .financial-section { padding: 100px 80px; background: var(--cream); }
+  .fin-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 48px; }
+  .fin-card {
+    background: #fff; border: 2px solid var(--green-light);
+    border-radius: 20px; padding: 28px 24px; text-align: center;
+    transition: transform 0.2s;
+  }
+  .fin-card:hover { transform: translateY(-4px); }
+  .fin-card .fin-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--green-mid); margin-bottom: 6px; }
+  .fin-card .fin-label { font-size: 0.82rem; color: #6a8a64; font-weight: 600; }
+  .fin-price-box {
+    background: var(--green-dark); color: #fff;
+    border-radius: 24px; padding: 40px 48px;
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; align-items: center;
+  }
+  .price-big { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: var(--green-light); }
+  .price-label { font-size: 0.85rem; color: rgba(200,240,176,0.7); margin-bottom: 4px; font-weight: 600; }
+  .price-detail { font-size: 0.9rem; color: rgba(200,240,176,0.85); }
+
+  /* ── CTA ── */
+  .cta-section {
+    padding: 100px 80px; text-align: center;
+    background: radial-gradient(ellipse at 50% 0%, rgba(93,184,71,0.2) 0%, var(--cream) 60%);
+  }
+  .cta-section h2 { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--green-dark); margin-bottom: 16px; }
+  .cta-section p { font-size: 1.1rem; color: #6a8a64; max-width: 520px; margin: 0 auto 40px; }
+  .cta-big {
+    display: inline-block;
+    background: var(--green-mid); color: #fff;
+    padding: 18px 56px; border-radius: 999px;
+    font-size: 1.2rem; font-weight: 900; text-decoration: none;
+    box-shadow: 0 8px 30px rgba(93,184,71,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .cta-big:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 12px 40px rgba(93,184,71,0.5); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--green-dark); color: var(--green-light);
+    text-align: center; padding: 32px 48px;
+    font-size: 0.85rem;
+  }
+  footer strong { color: #fff; }
+
+  /* ── TECH SPECS ── */
+  .specs-section { padding: 80px 80px; background: #f0fae8; }
+  .specs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .spec-chip {
+    background: #fff; border: 2px solid var(--green-light);
+    border-radius: 14px; padding: 18px 20px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .spec-chip .chip-icon { font-size: 1.4rem; }
+  .spec-chip .chip-text { font-size: 0.9rem; font-weight: 700; color: var(--green-dark); }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--green-mid); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <!-- Inline SVG GreenPod logo -->
+    <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="30" cy="40" rx="22" ry="14" fill="#c8f0b0" stroke="#5db847" stroke-width="2"/>
+      <rect x="14" y="34" width="32" height="12" rx="6" fill="#fff" stroke="#5db847" stroke-width="2"/>
+      <!-- face -->
+      <circle cx="23" cy="40" r="3" fill="#1e5c2a"/>
+      <circle cx="37" cy="40" r="3" fill="#1e5c2a"/>
+      <circle cx="24.2" cy="39" r="1" fill="#fff"/>
+      <circle cx="38.2" cy="39" r="1" fill="#fff"/>
+      <path d="M28 43 Q30 45 32 43" stroke="#e85c20" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <!-- solar panel -->
+      <rect x="38" y="35" width="6" height="4" rx="1" fill="#3a7a2a" opacity="0.7"/>
+      <!-- dome -->
+      <ellipse cx="30" cy="26" rx="14" ry="14" fill="rgba(200,240,176,0.5)" stroke="#5db847" stroke-width="2"/>
+      <!-- plant -->
+      <path d="M30 34 Q30 22 30 18" stroke="#2d8a3a" stroke-width="2" stroke-linecap="round"/>
+      <path d="M30 24 Q24 20 26 15" stroke="#3daa4a" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <path d="M30 21 Q36 17 34 12" stroke="#3daa4a" stroke-width="2" stroke-linecap="round" fill="none"/>
+    </svg>
+    GreenPod
+  </div>
+  <ul>
+    <li><a href="#problema">Problema</a></li>
+    <li><a href="#producto">Producto</a></li>
+    <li><a href="#mercado">Mercado</a></li>
+    <li><a href="#financiero">Financiero</a></li>
+    <li><a href="#cta">Pre-orden</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="badge">🌱 Lanzamiento 2025 · Anáhuac Mayab</div>
+    <h1>Cosecha Tu<br><em>Bienestar</em></h1>
+    <p class="hero-tagline">Cambiando tu mundo una planta a la vez.</p>
+    <p>GreenPod es el invernadero inteligente que cuida tu planta y tu salud mental. Conecta riego, temperatura y luz a tu smartphone — y convierte cualquier cuarto en un santuario verde.</p>
+    <div class="hero-cta">
+      <a href="#cta" class="btn-primary">Quiero mi GreenPod</a>
+      <a href="#producto" class="btn-secondary">Conocer más</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="pod-container">
+      <div class="glow-ring"></div>
+      <!-- Large hero pod SVG -->
+      <svg class="pod-svg" viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Shadow -->
+        <ellipse cx="180" cy="330" rx="90" ry="14" fill="rgba(30,92,42,0.12)"/>
+        <!-- Base body -->
+        <ellipse cx="180" cy="260" rx="110" ry="60" fill="#e8fad8" stroke="#5db847" stroke-width="3"/>
+        <rect x="72" y="228" width="216" height="64" rx="32" fill="white" stroke="#5db847" stroke-width="3"/>
+        <!-- Solar panel -->
+        <rect x="240" y="235" width="36" height="22" rx="4" fill="#2d6a3a" opacity="0.8"/>
+        <line x1="248" y1="235" x2="248" y2="257" stroke="#c8f0b0" stroke-width="1" opacity="0.5"/>
+        <line x1="258" y1="235" x2="258" y2="257" stroke="#c8f0b0" stroke-width="1" opacity="0.5"/>
+        <line x1="268" y1="235" x2="268" y2="257" stroke="#c8f0b0" stroke-width="1" opacity="0.5"/>
+        <!-- Face screen -->
+        <rect x="105" y="237" width="90" height="46" rx="10" fill="#111"/>
+        <!-- Eyes -->
+        <circle cx="132" cy="260" r="13" fill="white"/>
+        <circle cx="168" cy="260" r="13" fill="white"/>
+        <circle cx="132" cy="260" r="8" fill="#111"/>
+        <circle cx="168" cy="260" r="8" fill="#111"/>
+        <circle cx="135" cy="257" r="3" fill="white"/>
+        <circle cx="171" cy="257" r="3" fill="white"/>
+        <!-- Smile -->
+        <path d="M148 272 Q150 278 162 272" stroke="#e85c20" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <!-- WiFi antenna -->
+        <line x1="280" y1="220" x2="280" y2="195" stroke="#5db847" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="280" cy="190" r="5" fill="#5db847"/>
+        <!-- Dome -->
+        <ellipse cx="180" cy="160" rx="90" ry="95" fill="rgba(220,248,200,0.45)" stroke="#5db847" stroke-width="3"/>
+        <!-- Dome shine -->
+        <ellipse cx="155" cy="110" rx="18" ry="30" fill="rgba(255,255,255,0.3)" transform="rotate(-20 155 110)"/>
+        <!-- Soil -->
+        <ellipse cx="180" cy="225" rx="72" ry="16" fill="#7a5230"/>
+        <ellipse cx="180" cy="220" rx="72" ry="16" fill="#9a6840"/>
+        <!-- Plant stem -->
+        <path d="M180 220 Q180 185 180 150" stroke="#2d8a3a" stroke-width="5" stroke-linecap="round"/>
+        <!-- Left leaf -->
+        <path d="M180 190 Q148 170 150 140 Q168 155 180 175" fill="#4caf50"/>
+        <!-- Right leaf -->
+        <path d="M180 175 Q212 155 210 125 Q192 138 180 162" fill="#66bb6a"/>
+        <!-- Top leaves -->
+        <path d="M180 158 Q160 135 165 108 Q176 122 180 145" fill="#388e3c"/>
+        <path d="M180 152 Q200 128 195 100 Q184 115 180 140" fill="#43a047"/>
+        <path d="M180 148 Q178 128 170 115 Q185 118 182 142" fill="#2e7d32"/>
+        <!-- Small dots/sparkles -->
+        <circle cx="120" cy="200" r="4" fill="#5db847" opacity="0.5"/>
+        <circle cx="245" cy="200" r="3" fill="#5db847" opacity="0.4"/>
+        <circle cx="105" cy="170" r="2.5" fill="#c8f0b0" opacity="0.7"/>
+        <circle cx="260" cy="165" r="2" fill="#c8f0b0" opacity="0.6"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats">
+  <div class="stat-box">
+    <div class="stat-num">62.6%</div>
+    <div class="stat-label">Prevalencia de depresión en estudiantes foráneos universitarios</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-num">30–50%</div>
+    <div class="stat-label">Plantas de interior que mueren en los primeros 3 meses</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-num">896%</div>
+    <div class="stat-label">Retorno de inversión proyectado (ROI)</div>
+  </div>
+</div>
+
+<!-- PROBLEMA -->
+<section class="section" id="problema">
+  <h2 class="section-title">El <span>problema</span> que resolvemos</h2>
+  <p class="section-sub">Los estudiantes que viven solos sufren soledad y estrés. Las plantas ayudan — pero son difíciles de mantener vivas.</p>
+  <div class="problem-grid">
+    <div class="problem-card">
+      <div class="problem-icon">🧠</div>
+      <div class="problem-pct">62.6%</div>
+      <p>de estudiantes foráneos universitarios presentan síntomas de depresión al vivir solos en un entorno nuevo.</p>
+      <div class="problem-source">Universidad Católica de Cuenca, Ecuador (2019)</div>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon">🌿</div>
+      <div class="problem-pct">+30%</div>
+      <p>Las plantas purifican el aire, reducen el estrés e incluso aumentan la productividad — pero son difíciles de cuidar.</p>
+      <div class="problem-source">Beamonte y Vallejo, 2023</div>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon">💀</div>
+      <div class="problem-pct">30–50%</div>
+      <p>de las plantas de interior no sobreviven los primeros 3 meses, generando frustración y abandono del hábito verde.</p>
+      <div class="problem-source">Market Reports, 2025</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTO -->
+<section class="product-section" id="producto">
+  <h2 class="section-title">Nuestra <span style="color:var(--green-light);font-style:italic">solución</span></h2>
+  <p class="section-sub">Un invernadero inteligente que se conecta a tu vida.</p>
+  <div class="product-grid">
+    <div class="features-list">
+      <div class="feature-item">
+        <div class="feature-icon-wrap">💧</div>
+        <div class="feature-text">
+          <h3>Riego Automático</h3>
+          <p>Mini bomba 12V con válvula solenoide controlada por sensor de humedad. Nunca más planta seca.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon-wrap">🌡️</div>
+        <div class="feature-text">
+          <h3>Control de Temperatura</h3>
+          <p>Resistencia 15W + sensor de temperatura manteniendo el microclima ideal dentro del domo.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon-wrap">📱</div>
+        <div class="feature-text">
+          <h3>App Móvil</h3>
+          <p>Monitorea y ajusta luz, riego y temperatura en tiempo real desde cualquier lugar vía ESP32.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon-wrap">☀️</div>
+        <div class="feature-text">
+          <h3>Energía Solar</h3>
+          <p>Panel solar 5W + batería Li-ion. Autosustentable y eco-consciente, perfecto para espacios pequeños.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon-wrap">🤖</div>
+        <div class="feature-text">
+          <h3>Mascota Interactiva</h3>
+          <p>Pantalla LED con expresiones que fomenta el vínculo emocional, responsabilidad y compañía.</p>
+        </div>
+      </div>
+    </div>
+    <div class="product-visual-wrap">
+      <p style="color:rgba(200,240,176,0.6);font-size:0.85rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px;">Elige tu compañero</p>
+      <div class="pod-variants">
+        <div class="pod-card">
+          <div class="pod-dot" style="background:#7ec850;"></div>
+          <div class="pod-emoji">🌸</div>
+          <div class="pod-name">Chel</div>
+          <div class="pod-species">Helicteres yucatensis</div>
+        </div>
+        <div class="pod-card">
+          <div class="pod-dot" style="background:#f5c842;"></div>
+          <div class="pod-emoji">🌵</div>
+          <div class="pod-name">Uoul</div>
+          <div class="pod-species">Kalanchoe tubiflora</div>
+        </div>
+        <div class="pod-card">
+          <div class="pod-dot" style="background:#5bc8c0;"></div>
+          <div class="pod-emoji">🌺</div>
+          <div class="pod-name">Xiat</div>
+          <div class="pod-species">Passiflora yucatanensis</div>
+        </div>
+        <div class="pod-card">
+          <div class="pod-dot" style="background:#e0d5c0;"></div>
+          <div class="pod-emoji">🌿</div>
+          <div class="pod-name">Ts'ikibal</div>
+          <div class="pod-species">Moringa yucatanensis</div>
+        </div>
+      </div>
+      <p style="color:rgba(200,240,176,0.45);font-size:0.78rem;font-style:italic;text-align:center;margin-top:8px;">Plantas endémicas de Yucatán · Cultivadas en casa</p>
+    </div>
+  </div>
+</section>
+
+<!-- TECH SPECS -->
+<section class="specs-section">
+  <h2 class="section-title" style="text-align:center;margin-bottom:12px;">Especificaciones <span>técnicas</span></h2>
+  <p style="text-align:center;color:#6a8a64;margin-bottom:40px;font-size:0.95rem;">Hardware de calidad en un diseño compacto y eficiente</p>
+  <div class="specs-grid">
+    <div class="spec-chip"><div class="chip-icon">⚡</div><div class="chip-text">ESP32 – Microcontrolador WiFi/BT</div></div>
+    <div class="spec-chip"><div class="chip-icon">💧</div><div class="chip-text">Sensor de humedad del suelo</div></div>
+    <div class="spec-chip"><div class="chip-icon">🌡️</div><div class="chip-text">Sensor de temperatura de precisión</div></div>
+    <div class="spec-chip"><div class="chip-icon">💡</div><div class="chip-text">Pantalla LED con expresiones</div></div>
+    <div class="spec-chip"><div class="chip-icon">🔥</div><div class="chip-text">Resistencia calefactora 15W</div></div>
+    <div class="spec-chip"><div class="chip-icon">🚿</div><div class="chip-text">Mini bomba de agua 12V</div></div>
+    <div class="spec-chip"><div class="chip-icon">🔧</div><div class="chip-text">Válvula solenoide de precisión</div></div>
+    <div class="spec-chip"><div class="chip-icon">☀️</div><div class="chip-text">Panel solar 5W integrado</div></div>
+    <div class="spec-chip"><div class="chip-icon">🔋</div><div class="chip-text">Batería Li-ion recargable</div></div>
+  </div>
+  <p style="text-align:center;margin-top:28px;color:#9ab090;font-size:0.85rem;">Consumo: 1.0–1.3W en reposo · 6–20W en riego activo</p>
+</section>
+
+<!-- MERCADO -->
+<section class="market-section" id="mercado">
+  <div class="market-wrapper">
+    <div class="market-info">
+      <h2 class="section-title">Un mercado <span>enorme</span></h2>
+      <p>El mercado nacional de sistemas de cultivo inteligente y control ambiental abarca <strong>31 millones de personas</strong>.</p>
+      <p>En la Península de México, identificamos <strong>350,000–400,000</strong> usuarios potenciales: personas que viven en departamentos urbanos con acceso a internet y smartphones.</p>
+      <p>Nuestro mercado inicial en Mérida se enfoca en <strong>2,000–2,500 usuarios</strong> eco-conscientes en complejos departamentales que compran por e-commerce.</p>
+    </div>
+    <div style="display:flex;justify-content:center;">
+      <div style="position:relative;width:420px;height:420px;">
+        <div class="circle-tier c1">
+          <div class="circle-num">31M</div>
+          <div class="circle-label">Mercado Nacional</div>
+        </div>
+        <div class="circle-tier c2">
+          <div class="circle-num">375K</div>
+          <div class="circle-label">Península de México</div>
+        </div>
+        <div class="circle-tier c3">
+          <div class="circle-num">2.5K</div>
+          <div class="circle-label">Mérida</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINANCIERO -->
+<section class="financial-section" id="financiero">
+  <h2 class="section-title">Información <span>financiera</span></h2>
+  <p class="section-sub">Modelo de venta directa · Cost-plus pricing · Dinámico de mercado</p>
+  <div class="fin-grid">
+    <div class="fin-card">
+      <div class="fin-num">24%</div>
+      <div class="fin-label">Margen de Utilidad Neta</div>
+    </div>
+    <div class="fin-card">
+      <div class="fin-num">$1,108</div>
+      <div class="fin-label">Margen de Contribución</div>
+    </div>
+    <div class="fin-card">
+      <div class="fin-num">7 u.</div>
+      <div class="fin-label">Punto de Equilibrio</div>
+    </div>
+    <div class="fin-card">
+      <div class="fin-num">896%</div>
+      <div class="fin-label">ROI Proyectado</div>
+    </div>
+  </div>
+  <div class="fin-price-box">
+    <div>
+      <div class="price-label">Precio por unidad</div>
+      <div class="price-big">$2,965</div>
+      <div class="price-detail">MXN · incluye planta endémica</div>
+    </div>
+    <div style="border-left:1px solid rgba(200,240,176,0.2);padding-left:32px;">
+      <div class="price-label">Ingresos anuales proyectados</div>
+      <div class="price-big" style="font-size:2.5rem;">$780K</div>
+      <div class="price-detail">50 unidades/mes · 12 meses</div>
+    </div>
+    <div style="border-left:1px solid rgba(200,240,176,0.2);padding-left:32px;">
+      <div class="price-label">Utilidad neta anual</div>
+      <div class="price-big" style="font-size:2.5rem;">$183K</div>
+      <div class="price-detail">Utilidad bruta: $336,120</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <h2>¿Listo para <em style="font-family:'Playfair Display',serif;font-style:italic;color:var(--green-mid)">cosechar</em> tu bienestar?</h2>
+  <p>Sé de los primeros en tener un GreenPod. Plantas endémicas de Yucatán, cuidadas inteligentemente — directamente en tu cuarto.</p>
+  <a href="#" class="cta-big">🌱 Reservar mi GreenPod</a>
+  <p style="margin-top:24px;font-size:0.85rem;color:#9ab090;">Proyecto universitario · Anáhuac Mayab · HUB de Innovación y Emprendimiento</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>GreenPod</strong> — Cosecha Tu Bienestar · 
+  Casas Ortiz Emiliano · Cawich Gian Raúl · Márquez Lara Valeria · Ruiz Aranda Sofía · 
+  Anáhuac Mayab 2025
+</footer>
+
+</body>
+</html>
